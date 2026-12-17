@@ -1,0 +1,26 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Build / packaged extension artifacts
+*.zip
+*.crx
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*

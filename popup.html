@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Focus Guard</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="dot" id="statusDot"></span>
+        <div>
+          <div class="title-row">
+            <h1>YouTube Focus Guard</h1>
+            <span class="status-pill" id="statusPill">Active</span>
+          </div>
+          <p class="subtitle">Blocks AI doom, games &amp; silly videos</p>
+        </div>
+      </div>
+      <label class="switch" title="Enable or pause Focus Guard">
+        <input type="checkbox" id="enabledToggle" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card">
+        <span class="stat-value" id="statChecked">0</span>
+        <span class="stat-label">Checked</span>
+      </div>
+      <div class="stat-card blocked">
+        <span class="stat-value" id="statBlocked">0</span>
+        <span class="stat-label">Blocked</span>
+      </div>
+      <div class="stat-card allowed">
+        <span class="stat-value" id="statAllowed">0</span>
+        <span class="stat-label">Allowed</span>
+      </div>
+    </section>
+
+    <section class="lock-box" id="lockBox">
+      <div class="lock-info">
+        <span class="lock-title" id="lockTitle">Focus Lock</span>
+        <span class="lock-sub" id="lockCountdown">Prevent turning off for a set delay</span>
+      </div>
+      <div class="lock-controls">
+        <input type="number" id="lockMinutes" min="0" max="30" value="0" aria-label="Lock minutes" />
+        <span class="lock-unit" id="lockUnit">min</span>
+        <button id="lockBtn" class="btn-lock" type="button">Lock</button>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="activity">Recent</button>
+      <button class="tab" data-tab="rules">Rules &amp; AI</button>
+    </div>
+
+    <section id="tab-activity" class="tab-panel active">
+      <div id="historyList" class="history-list">
+        <div class="empty-state">No videos checked yet. Open a YouTube video to test.</div>
+      </div>
+      <button id="clearHistoryBtn" class="btn-secondary">Clear History</button>
+    </section>
+
+    <section id="tab-rules" class="tab-panel">
+      <div class="field-row">
+        <div>
+          <label class="field-title" for="strictModeToggle">Strict Educational Mode</label>
+          <p class="field-desc">Block videos unless clear educational signals are found</p>
+        </div>
+        <label class="switch small">
+          <input type="checkbox" id="strictModeToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label class="field-title" for="allowedChannels">Whitelisted Channels (comma-separated)</label>
+        <input type="text" id="allowedChannels" placeholder="e.g. 3Blue1Brown, Veritasium, MIT OpenCourseWare" />
+      </div>
+
+      <div class="field">
+        <label class="field-title" for="blockedKeywords">Extra Blocked Keywords (comma-separated)</label>
+        <input type="text" id="blockedKeywords" placeholder="e.g. reaction, tier list, podcast drama" />
+      </div>
+
+      <div class="field">
+        <label class="field-title" for="aiProvider">Fast AI Classifier (Optional)</label>
+        <select id="aiProvider">
+          <option value="none">Local Rules Only (No API key)</option>
+          <option value="gemini">Google Gemini (gemini-2.5-flash-lite)</option>
+          <option value="groq">Groq (llama-3.1-8b-instant)</option>
+          <option value="openai">OpenAI (gpt-4.1-nano)</option>
+        </select>
+      </div>
+
+      <div class="field" id="apiKeyGroup">
+        <label class="field-title" for="apiKey">API Key</label>
+        <input type="password" id="apiKey" placeholder="Paste API key (stored locally)" />
+      </div>
+
+      <div class="actions">
+        <button id="saveSettingsBtn" class="btn-primary">Save Settings</button>
+        <button id="testAiBtn" class="btn-secondary" type="button" style="width: auto;">Test Key</button>
+        <span id="saveStatus" class="save-status"></span>
+      </div>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
